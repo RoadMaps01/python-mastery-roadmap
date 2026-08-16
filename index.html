@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python — Mastery in the Modern AI Era | An Interactive Roadmap</title>
+<meta name="description" content="A 238-day, day-by-day roadmap from Python beginner to dangerous-level, AI-era mastery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root, [data-theme="dark"]{
+  --bg: #0B1220;
+  --bg-soft: #0E1626;
+  --surface: #131B2E;
+  --surface-2: #182642;
+  --surface-hover: #1C2B4A;
+  --border: #23324f;
+  --border-soft: #1a2740;
+  --text: #E9EDF5;
+  --text-dim: #9AA7C0;
+  --text-faint: #647089;
+  --gold: #F0AC3D;
+  --gold-soft: rgba(240,172,61,0.14);
+  --gold-line: rgba(240,172,61,0.4);
+  --teal: #3FD0C9;
+  --teal-soft: rgba(63,208,201,0.14);
+  --green: #6EE7A0;
+  --green-soft: rgba(110,231,160,0.14);
+  --shadow: 0 20px 50px -20px rgba(0,0,0,0.55);
+  --contour: rgba(63,208,201,0.07);
+  --scrim: rgba(6,10,18,0.72);
+}
+[data-theme="light"]{
+  --bg: #F2F4F8;
+  --bg-soft: #EAEEF5;
+  --surface: #FFFFFF;
+  --surface-2: #F6F8FC;
+  --surface-hover: #EEF2FA;
+  --border: #DCE2ED;
+  --border-soft: #E7EBF3;
+  --text: #131B2E;
+  --text-dim: #4C5872;
+  --text-faint: #7C879E;
+  --gold: #A66909;
+  --gold-soft: rgba(166,105,9,0.10);
+  --gold-line: rgba(166,105,9,0.35);
+  --teal: #0E8A82;
+  --teal-soft: rgba(14,138,130,0.10);
+  --green: #178049;
+  --green-soft: rgba(23,128,73,0.10);
+  --shadow: 0 20px 50px -25px rgba(30,40,70,0.25);
+  --contour: rgba(14,138,130,0.06);
+  --scrim: rgba(240,243,250,0.8);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s ease, color .25s ease;
+}
+h1,h2,h3,h4{
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.mono{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+a{ color: var(--teal); }
+button{ font-family: inherit; }
+:focus-visible{ outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+.wrap{ max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px){ .wrap{ padding: 0 16px; } }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header{
+  position: sticky; top:0; z-index: 50;
+  background: var(--scrim);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner{
+  display:flex; align-items:center; gap:16px;
+  padding: 12px 24px;
+  max-width: 1180px; margin: 0 auto;
+}
+.brand{ display:flex; align-items:center; gap:9px; font-family:'Space Grotesk'; font-weight:600; font-size:15px; white-space:nowrap; }
+.brand-mark{ width:20px;height:20px; flex:none; }
+.header-nav{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1; }
+.header-nav::-webkit-scrollbar{ display:none; }
+.nav-pill{
+  font-size:12.5px; font-family:'JetBrains Mono'; white-space:nowrap;
+  padding:6px 11px; border-radius:20px; border:1px solid var(--border);
+  background: transparent; color: var(--text-dim); cursor:pointer;
+  transition: all .15s ease;
+}
+.nav-pill:hover{ color:var(--text); border-color: var(--teal); }
+.nav-pill.is-current{ color: var(--bg); background: var(--teal); border-color: var(--teal); }
+.header-progress{ display:flex; align-items:center; gap:8px; flex:none; }
+.progress-ring-label{ font-family:'JetBrains Mono'; font-size:12px; color:var(--text-dim); white-space:nowrap; }
+.mini-bar{ width:60px; height:6px; border-radius:4px; background: var(--surface-2); overflow:hidden; border:1px solid var(--border); }
+.mini-bar > span{ display:block; height:100%; background: linear-gradient(90deg,var(--gold),var(--teal)); width:0%; transition: width .4s ease; }
+.theme-toggle{
+  flex:none; width:34px;height:34px; border-radius:50%; border:1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.theme-toggle svg{ width:16px;height:16px; }
+@media (max-width: 780px){
+  .header-nav{ display:none; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{ position:relative; overflow:hidden; padding: 56px 0 20px; }
+.contour-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; opacity:1; }
+.hero-inner{ position:relative; z-index:1; }
+.eyebrow{
+  font-family:'JetBrains Mono'; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+  color: var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+}
+.eyebrow::before{ content:""; width:26px; height:1px; background: var(--teal); }
+.hero h1{
+  font-size: clamp(30px, 5vw, 52px); line-height:1.06; max-width: 15ch;
+  margin-bottom:18px;
+}
+.hero h1 .accent{ color: var(--gold); }
+.hero-sub{ color: var(--text-dim); font-size: 17px; max-width: 62ch; margin-bottom: 8px; }
+.hero-pace{ color: var(--text-faint); font-size: 13.5px; max-width: 62ch; margin-bottom:28px; }
+
+.stat-row{
+  display:grid; grid-template-columns: repeat(4,1fr); gap:1px;
+  background: var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  margin-bottom: 44px; max-width: 720px;
+}
+.stat{ background: var(--surface); padding: 16px 18px; }
+.stat .num{ font-family:'JetBrains Mono'; font-size: 22px; color: var(--gold); font-weight:600; }
+.stat .lbl{ font-size:11.5px; color: var(--text-faint); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+@media (max-width: 640px){
+  .stat-row{ grid-template-columns: repeat(2,1fr); }
+  .stat{ padding:14px; }
+}
+
+/* ---- trail map ---- */
+.trailmap-wrap{ margin: 0 0 8px; }
+.trailmap-svg{ width:100%; height:auto; display:block; overflow:visible; }
+.trail-path-bg{ fill:none; stroke: var(--border); stroke-width:3; stroke-dasharray: 1 10; stroke-linecap:round; }
+.trail-path-fg{ fill:none; stroke: var(--gold); stroke-width:3; stroke-linecap:round; filter: drop-shadow(0 0 6px var(--gold-line)); transition: stroke-dashoffset .6s ease; }
+.trail-node{ cursor:pointer; }
+.trail-node circle.ring{ fill: var(--surface); stroke: var(--border); stroke-width:2; transition: all .25s ease; }
+.trail-node.is-complete circle.ring{ stroke: var(--green); fill: var(--green-soft); }
+.trail-node.is-current circle.ring{ stroke: var(--gold); fill: var(--gold-soft); }
+.trail-node.is-current circle.pulse{ animation: pulse 2.4s ease-in-out infinite; }
+.trail-node text{ font-family:'JetBrains Mono'; }
+.trail-node .camp-name{ font-family:'Space Grotesk'; font-weight:600; fill: var(--text); font-size:14px; }
+.trail-node .camp-days{ fill: var(--text-faint); font-size:10.5px; }
+.trail-node .camp-pct{ fill: var(--gold); font-size:11px; font-weight:600; }
+.trail-node:hover circle.ring{ stroke: var(--teal); }
+.trail-marker{ transition: transform .6s ease; }
+.trail-marker circle{ fill: var(--gold); stroke: var(--bg); stroke-width:3; }
+@keyframes pulse{
+  0%,100%{ opacity:.55; r:15; }
+  50%{ opacity:0; r:24; }
+}
+
+.quickrefs{ display:flex; flex-wrap:wrap; gap:8px; margin: 28px 0 8px; }
+.quickref-label{ font-family:'JetBrains Mono'; font-size:11.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.08em; width:100%; margin-bottom:4px; }
+.qr-pill{
+  font-size:12.5px; padding:6px 12px; border-radius:20px; border:1px solid var(--border);
+  color: var(--text-dim); text-decoration:none; transition: all .15s ease; background: var(--surface);
+}
+.qr-pill:hover{ color: var(--text); border-color: var(--teal); }
+
+/* ============================================================
+   PHASE SECTIONS
+   ============================================================ */
+main{ padding-bottom: 60px; }
+.phase{ padding: 60px 0 10px; border-top: 1px solid var(--border-soft); scroll-margin-top: 76px; }
+.phase-head{ display:flex; align-items:flex-start; gap:20px; margin-bottom: 30px; flex-wrap:wrap; }
+.phase-badge{
+  font-family:'JetBrains Mono'; font-size:13px; color: var(--bg); background: var(--gold);
+  width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  flex:none; font-weight:600;
+}
+.phase-titles{ flex:1; min-width:240px; }
+.phase-camp{ font-family:'JetBrains Mono'; font-size:11.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--teal); margin-bottom:4px; }
+.phase-titles h2{ font-size: clamp(22px,3vw,30px); margin-bottom:6px; }
+.phase-tagline{ color: var(--text-dim); font-size:15px; max-width:56ch; }
+.phase-meta{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; font-family:'JetBrains Mono'; font-size:12.5px; color:var(--text-faint); flex:none; }
+.phase-meta .range{ color: var(--text-dim); }
+.phase-progress-pill{ display:flex; align-items:center; gap:7px; padding:5px 10px; border-radius:20px; border:1px solid var(--border); }
+.phase-progress-pill .bar{ width:64px; height:5px; border-radius:3px; background:var(--surface-2); overflow:hidden; }
+.phase-progress-pill .bar > span{ display:block; height:100%; background: var(--gold); width:0%; transition: width .4s ease; }
+
+.phase-overview{ display:grid; grid-template-columns: 1.1fr 1.5fr; gap:22px; margin-bottom:36px; }
+@media (max-width: 900px){ .phase-overview{ grid-template-columns:1fr; } }
+
+.panel{ background: var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 22px; }
+.panel h3{ font-size:13px; text-transform:uppercase; letter-spacing:.08em; color: var(--text-faint); margin-bottom:14px; font-family:'JetBrains Mono'; font-weight:600; }
+.concept-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.concept-list li{ display:flex; gap:10px; font-size:14.5px; color: var(--text); }
+.concept-list li::before{ content:""; flex:none; width:6px; height:6px; margin-top:7px; border-radius:50%; background: var(--teal); }
+
+.res-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+@media (max-width: 560px){ .res-grid{ grid-template-columns:1fr; } }
+.res-card{
+  display:block; padding:12px 14px; border-radius:10px; border:1px solid var(--border);
+  background: var(--surface-2); text-decoration:none; transition: all .15s ease;
+}
+.res-card:hover{ border-color: var(--teal); background: var(--surface-hover); transform: translateY(-1px); }
+.res-card .res-title{ color: var(--text); font-size:13.5px; font-weight:600; display:block; margin-bottom:3px; line-height:1.3; }
+.res-card .res-creator{ color: var(--text-faint); font-size:12px; }
+
+.proj-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-bottom:20px; }
+@media (max-width: 900px){ .proj-grid{ grid-template-columns:1fr; } }
+.proj-card{ background: var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; }
+.proj-card .proj-tag{ font-family:'JetBrains Mono'; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color: var(--gold); margin-bottom:8px; display:block; }
+.proj-card h4{ font-size:15.5px; margin-bottom:8px; }
+.proj-card p{ font-size:13.5px; color: var(--text-dim); margin:0; line-height:1.55; }
+
+.checkpoint{
+  background: linear-gradient(135deg, var(--teal-soft), transparent 60%), var(--surface);
+  border:1px solid var(--border); border-left:3px solid var(--teal); border-radius:12px;
+  padding:18px 20px; margin-bottom: 6px;
+}
+.checkpoint .cp-label{ font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color: var(--teal); margin-bottom:8px; display:block; }
+.checkpoint p{ margin:0; font-size:14.5px; color: var(--text); line-height:1.6; }
+
+/* ---- weeks accordion ---- */
+.weeks{ display:flex; flex-direction:column; gap:10px; margin-top: 8px; }
+.week{ border:1px solid var(--border); border-radius:12px; background: var(--surface); overflow:hidden; }
+.week-header{
+  width:100%; display:flex; align-items:center; gap:14px; padding:14px 18px; background:none; border:none;
+  cursor:pointer; text-align:left; color:var(--text);
+}
+.week-header:hover{ background: var(--surface-hover); }
+.week-num{ font-family:'JetBrains Mono'; font-size:12.5px; color: var(--text-faint); flex:none; width:58px; }
+.week-theme{ font-size:14.5px; font-weight:500; flex:1; min-width:120px; }
+.week-range{ font-family:'JetBrains Mono'; font-size:11.5px; color: var(--text-faint); flex:none; display:none; }
+.week-pct{ font-family:'JetBrains Mono'; font-size:12px; color:var(--gold); flex:none; width:38px; text-align:right; }
+.chev{ flex:none; color: var(--text-faint); transition: transform .2s ease; }
+.week.is-open .chev{ transform: rotate(180deg); }
+@media (min-width:560px){ .week-range{ display:block; } }
+
+.week-body{ display:none; padding: 4px 10px 12px; border-top:1px solid var(--border-soft); }
+.week.is-open .week-body{ display:block; }
+.day-row{
+  display:flex; align-items:flex-start; gap:12px; padding:9px 10px; border-radius:8px; cursor:pointer;
+}
+.day-row:hover{ background: var(--surface-2); }
+.day-check{ margin-top:3px; flex:none; width:16px; height:16px; accent-color: var(--gold); cursor:pointer; }
+.day-num{ font-family:'JetBrains Mono'; font-size:12px; color: var(--text-faint); flex:none; width:52px; margin-top:1px; }
+.day-focus{ font-size:13.8px; color: var(--text-dim); line-height:1.5; flex:1; }
+.day-row.is-done .day-focus{ color: var(--text-faint); text-decoration: line-through; text-decoration-color: var(--border); text-decoration-thickness:1.5px; }
+.day-row.is-done .day-num{ color: var(--green); }
+.day-kind{ flex:none; font-family:'JetBrains Mono'; font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; border-radius:10px; margin-top:2px; height:fit-content; }
+.kind-learn{ color: var(--teal); background: var(--teal-soft); }
+.kind-build{ color: var(--gold); background: var(--gold-soft); }
+.kind-review{ color: var(--text-faint); background: var(--surface-2); border:1px solid var(--border); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{ border-top:1px solid var(--border-soft); padding: 40px 0 60px; }
+.footer-inner{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+.footer-note{ font-size:13.5px; color: var(--text-faint); max-width: 52ch; line-height:1.6; }
+.footer-note strong{ color: var(--text-dim); }
+.reset-btn{
+  font-family:'JetBrains Mono'; font-size:12px; color: var(--text-faint); background:none;
+  border:1px solid var(--border); border-radius:20px; padding:7px 14px; cursor:pointer;
+}
+.reset-btn:hover{ color: var(--text); border-color: var(--teal); }
+
+.loading-screen{ position:fixed; inset:0; background:var(--bg); z-index:100; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono'; color:var(--text-faint); font-size:13px; transition: opacity .3s ease; }
+.loading-screen.hide{ opacity:0; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">loading roadmap…</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none"><path d="M4 18 L9 9 L13 14 L20 4" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="4" r="2" fill="var(--gold)"/></svg>
+      <span>Python, Dangerously</span>
+    </div>
+    <nav class="header-nav" id="headerNav" aria-label="Phase navigation"></nav>
+    <div class="header-progress">
+      <span class="progress-ring-label mono"><span id="overallPct">0</span>% complete</span>
+      <div class="mini-bar"><span id="overallBar"></span></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="contour-bg" id="contourBg" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">An interactive, day-by-day roadmap</div>
+    <h1>Python — Mastery in the <span class="accent">Modern AI Era</span></h1>
+    <p class="hero-sub" id="heroSub"></p>
+    <p class="hero-pace mono" id="heroPace"></p>
+
+    <div class="stat-row" id="statRow"></div>
+
+    <div class="trailmap-wrap">
+      <svg class="trailmap-svg" id="trailmap" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trail map of the five learning phases"></svg>
+    </div>
+
+    <div class="quickrefs" id="quickrefs"></div>
+  </div>
+</section>
+
+<main id="phasesRoot" class="wrap"></main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p class="footer-note">Built for one specific goal: <strong>go from zero to dangerous in Python for the AI era</strong>, in order, with proof of work at every step. Your progress is saved automatically in this browser as you check off days.</p>
+    <button class="reset-btn" id="resetBtn">↺ Reset all progress</button>
+  </div>
+</footer>
+
+<script id="roadmap-data" type="application/json">{"meta":{"title":"Python — Mastery in the Modern AI Era","generated":"2026-08-15"},"stats":{"total_days":238,"total_weeks":34,"total_phases":5,"total_projects":14,"hours_per_day":"2–5","duration_label":"~8 months","pace_note":"Paced at ~2–3 focused hours a day, 6 days a week, with 1 review day — stretch it out or compress it, the sequence matters more than the calendar."},"phases":[{"id":"prerequisites","num":0,"name":"Prerequisites","camp":"Trailhead","tagline":"Get your machine, your terminal, and your head ready.","week_start":1,"week_end":1,"day_start":1,"day_end":7,"time_commitment":"1 week · ~1–2 hrs/day","concepts":["Command line navigation & the file system","Installing Python properly & managing versions","Code editor setup (VS Code) & running/debugging a script","Git fundamentals — init, add, commit, log","GitHub — remote repositories, push & pull","Orientation: how Python powers the modern AI stack"],"resources":[{"title":"CS50P — Introduction to Programming with Python","creator":"Harvard · David J. Malan","url":"https://cs50.harvard.edu/python/"},{"title":"The Missing Semester of Your CS Education","creator":"MIT","url":"https://missing.csail.mit.edu/"},{"title":"Pro Git — Git Basics","creator":"git-scm.com","url":"https://git-scm.com/book/en/v2/Getting-Started-Git-Basics"},{"title":"Python in VS Code — Official Tutorial","creator":"Microsoft","url":"https://code.visualstudio.com/docs/python/python-tutorial"},{"title":"Real Python","creator":"realpython.com","url":"https://realpython.com/"}],"projects":[{"title":"Dev Environment, Assembled","desc":"Install Python properly, set up VS Code with the Python extension, and prove you can run and debug a script from the terminal without hand-holding."},{"title":"Your Learning Log Repo","desc":"Create a “python-mastery-log” GitHub repo with a README stating your goals — your first Markdown, your first commit, your first push."}],"checkpoint":"You can open a terminal, navigate directories, run python3 --version, create and activate a virtual environment, and clone/push to a GitHub repo — all without looking anything up."},{"id":"beginner","num":1,"name":"Beginner","camp":"Foothills","tagline":"Core syntax, real logic, and your first working programs.","week_start":2,"week_end":7,"day_start":8,"day_end":49,"time_commitment":"6 weeks · ~2–3 hrs/day","concepts":["Variables, data types & operators","Control flow — conditionals and loops","Functions, scope & recursion","Core data structures — list, tuple, dict, set — & comprehensions","File I/O, exceptions & the json module","Introductory OOP — classes and objects"],"resources":[{"title":"CS50P — Introduction to Programming with Python","creator":"Harvard · David J. Malan","url":"https://cs50.harvard.edu/python/"},{"title":"Python Tutorials for Beginners","creator":"Corey Schafer · YouTube","url":"https://www.youtube.com/@coreyms"},{"title":"Automate the Boring Stuff with Python","creator":"Al Sweigart (free online)","url":"https://automatetheboringstuff.com/"},{"title":"Python for Everybody","creator":"Dr. Chuck · py4e.com","url":"https://www.py4e.com/"},{"title":"The Python Tutorial","creator":"Official Python Docs","url":"https://docs.python.org/3/tutorial/"}],"projects":[{"title":"Personal Finance Tracker (CLI)","desc":"A command-line tool that reads and writes CSV/JSON, built entirely from functions, dicts, and clean control flow."},{"title":"Text Adventure / Quiz Game","desc":"A branching CLI game that exercises conditionals, loops, functions, and your first taste of classes."},{"title":"AI-Era Capstone: Weather & Data CLI","desc":"Call a real public API with requests, parse the JSON response, and print a formatted report — your first contact with the exact pattern you'll use to call LLM APIs later."}],"checkpoint":"You can write a 150+ line program from scratch without tutorial hand-holding, read and fix your own tracebacks, and explain why a for loop or a dict lookup works the way it does."},{"id":"intermediate","num":2,"name":"Intermediate","camp":"Ridgeline","tagline":"Software engineering habits, real data, and your first AI API calls.","week_start":8,"week_end":15,"day_start":50,"day_end":105,"time_commitment":"8 weeks · ~3 hrs/day","concepts":["OOP mastery — inheritance, polymorphism, dunder methods, properties","Iterators, generators, decorators & context managers","Automated testing with pytest & mocking","Consuming REST & LLM APIs — auth, retries, error handling","SQL, SQLite & the SQLAlchemy ORM","NumPy & Pandas for data handling","Building REST APIs with FastAPI & Pydantic"],"resources":[{"title":"OOP, Decorators & Generators playlists","creator":"Corey Schafer · YouTube","url":"https://www.youtube.com/@coreyms"},{"title":"Testing Your Python Code — Learning Path","creator":"Real Python","url":"https://realpython.com/tutorials/testing/"},{"title":"Fluent Python, 2nd Edition","creator":"Luciano Ramalho","url":"https://www.fluentpython.com/"},{"title":"Claude API Documentation","creator":"Anthropic","url":"https://docs.claude.com"},{"title":"FastAPI — Official Documentation","creator":"fastapi.tiangolo.com","url":"https://fastapi.tiangolo.com/"}],"projects":[{"title":"GitHub Repo Analyzer","desc":"Calls the GitHub REST API, stores results in SQLite, summarizes with pandas, and ships with a real pytest suite."},{"title":"Personal AI Assistant CLI v1","desc":"Calls a real LLM API (Claude or OpenAI) with prompt templates, streams the response, and saves conversation history to a database."},{"title":"Intermediate Capstone: AI Assistant API","desc":"Wrap your AI Assistant in a FastAPI backend with Pydantic validation, proper error handling, and automated tests."}],"checkpoint":"You can design a class hierarchy with real polymorphism, write a pytest suite with fixtures and mocks, call an LLM API and handle its failure modes, query a database, and serve a working FastAPI endpoint."},{"id":"advanced","num":3,"name":"Advanced","camp":"High Camp","tagline":"Professional-grade Python and the machinery behind modern AI systems.","week_start":16,"week_end":23,"day_start":106,"day_end":161,"time_commitment":"8 weeks · ~3–4 hrs/day","concepts":["Asynchronous programming with asyncio","Concurrency, the GIL, multiprocessing & profiling","Advanced typing, pattern matching & Python internals","Professional tooling — packaging, linting, CI/CD","Machine learning foundations — scikit-learn & embeddings","Deep learning foundations — PyTorch & autograd","RAG architecture & vector databases","AI agents, LangGraph & the Model Context Protocol"],"resources":[{"title":"Async IO in Python: A Complete Walkthrough","creator":"Real Python","url":"https://realpython.com/async-io-python/"},{"title":"Fluent Python — concurrency & metaprogramming","creator":"Luciano Ramalho","url":"https://www.fluentpython.com/"},{"title":"Neural Networks: Zero to Hero","creator":"Andrej Karpathy","url":"https://karpathy.ai/zero-to-hero.html"},{"title":"Retrieval Augmented Generation — Short Course","creator":"DeepLearning.AI","url":"https://www.deeplearning.ai/courses/retrieval-augmented-generation"},{"title":"Model Context Protocol — Docs & Intro Course","creator":"Anthropic / modelcontextprotocol.io","url":"https://modelcontextprotocol.io/docs/getting-started/intro"}],"projects":[{"title":"Async Multi-API Aggregator","desc":"Concurrently calls several APIs with asyncio/httpx and benchmarks the speedup against a synchronous version."},{"title":"RAG-Powered Docs Assistant","desc":"Chunk and embed a real document set, store vectors in Chroma/Weaviate, and answer questions grounded in retrieved context — with basic retrieval evaluation."},{"title":"Advanced Capstone: Tool-Using Agent with MCP","desc":"A working agent (LangGraph or a hand-rolled loop) with 2–3 real tools, exposed through your own MCP server."}],"checkpoint":"You can explain the GIL and when threads vs. processes vs. asyncio apply, profile and speed up a slow function, build and evaluate a basic RAG pipeline, and ship a working tool-using agent while explaining what MCP buys you."},{"id":"mastery","num":4,"name":"Mastery","camp":"Summit","tagline":"Production systems, open source, and becoming dangerous.","week_start":24,"week_end":34,"day_start":162,"day_end":238,"time_commitment":"11 weeks · ~3–5 hrs/day","concepts":["Multi-agent orchestration & agent evaluation","LLMOps — serving, observability, cost & latency management","Fine-tuning & parameter-efficient customization (LoRA/PEFT)","System design for production AI applications","AI security, guardrails & evaluation pipelines","Open-source contribution & collaborative engineering","Designing & publishing your own Python library","Technical writing, portfolio-building & career readiness"],"resources":[{"title":"AI Engineering: Building Applications with Foundation Models","creator":"Chip Huyen","url":"https://huyenchip.com/books/"},{"title":"Learn — NLP Course & Agents Course","creator":"Hugging Face","url":"https://huggingface.co/learn"},{"title":"Architecture Patterns with Python (Cosmic Python)","creator":"Harry Percival & Bob Gregory (free online)","url":"https://www.cosmicpython.com/"},{"title":"Open Source Guide — How to Contribute","creator":"opensource.guide","url":"https://opensource.guide/"},{"title":"6.S191: Introduction to Deep Learning","creator":"MIT","url":"https://introtodeeplearning.com/"}],"projects":[{"title":"Multi-Agent Research Assistant","desc":"A small team of specialized agents (researcher, summarizer, critic) coordinating through LangGraph or CrewAI, with evaluation built in from day one."},{"title":"Your Own Open-Source Package","desc":"Designed, tested, documented, and published to PyPI — plus a real pull request merged into someone else's project."},{"title":"Mastery Capstone: A Production AI Application","desc":"A full AI application of your choosing — deployed, monitored, documented, and written up as a public case study."}],"checkpoint":"You can design an AI system from a vague requirement, justify every architecture decision, ship it to production, instrument it, and explain the trade-offs to engineers and non-engineers alike — with public proof of work on GitHub."}],"weeks":[{"week":1,"phase":"prerequisites","label":"Week 1","theme":"Environment & Orientation","days":[{"day":1,"focus":"Why Python in the AI era. Install Python via python.org (or pyenv) and verify with python3 --version.","kind":"learn"},{"day":2,"focus":"Command line fundamentals — navigate folders, create/move/delete files, learn cd, ls/dir, mkdir.","kind":"learn"},{"day":3,"focus":"Install & configure VS Code with the Python extension. Run and debug your first script.","kind":"learn"},{"day":4,"focus":"Git basics — git init, add, commit, status, log. Make your first three commits.","kind":"learn"},{"day":5,"focus":"GitHub — create an account, connect a remote, push/pull, write your first README.md.","kind":"learn"},{"day":6,"focus":"Build & apply: create your “python-mastery-log” repo, write a Day-1 journal entry in Markdown, commit and push.","kind":"build"},{"day":7,"focus":"Review & rest: skim CS50P's welcome lecture, map out your weekly study rhythm.","kind":"review"}]},{"week":2,"phase":"beginner","label":"Week 2","theme":"Syntax & Basics","days":[{"day":8,"focus":"Variables, data types (int, float, str, bool), print & input, comments, and PEP 8 basics.","kind":"learn"},{"day":9,"focus":"Operators — arithmetic, comparison, logical, assignment — and operator precedence.","kind":"learn"},{"day":10,"focus":"Strings deep dive — indexing, slicing, f-strings, and the most-used string methods.","kind":"learn"},{"day":11,"focus":"Type conversion, formatted output, and a first pass through the math module.","kind":"learn"},{"day":12,"focus":"Debugging basics — reading tracebacks, print-debugging, and the VS Code debugger.","kind":"learn"},{"day":13,"focus":"Build & apply: a Mad Libs generator or unit converter CLI script.","kind":"build"},{"day":14,"focus":"Review & rest: redo Monday–Friday's exercises from memory; journal what's still fuzzy.","kind":"review"}]},{"week":3,"phase":"beginner","label":"Week 3","theme":"Control Flow","days":[{"day":15,"focus":"if / elif / else, boolean expressions, and truthy vs. falsy values.","kind":"learn"},{"day":16,"focus":"while loops, loop control (break/continue), and avoiding infinite-loop pitfalls.","kind":"learn"},{"day":17,"focus":"for loops, range(), and iterating over strings and lists.","kind":"learn"},{"day":18,"focus":"Nested loops and conditionals — plus a first intuition for why nesting gets slow.","kind":"learn"},{"day":19,"focus":"Combining control flow into real input-validation logic.","kind":"learn"},{"day":20,"focus":"Build & apply: a number-guessing game and a Rock-Paper-Scissors CLI.","kind":"build"},{"day":21,"focus":"Review & rest: a CS50P problem set on conditionals/loops; journal.","kind":"review"}]},{"week":4,"phase":"beginner","label":"Week 4","theme":"Functions","days":[{"day":22,"focus":"Defining functions — parameters vs. arguments, return values.","kind":"learn"},{"day":23,"focus":"Default & keyword arguments, plus *args and **kwargs.","kind":"learn"},{"day":24,"focus":"Variable scope — local vs. global, and the LEGB rule.","kind":"learn"},{"day":25,"focus":"Lambda functions, and map/filter/sorted with key functions.","kind":"learn"},{"day":26,"focus":"Recursion basics — factorial, Fibonacci, and finding the base case.","kind":"learn"},{"day":27,"focus":"Build & apply: refactor your Week 2–3 projects into clean functions; build a small calculator library.","kind":"build"},{"day":28,"focus":"Review & rest: CS50P's functions problem set; journal on function design.","kind":"review"}]},{"week":5,"phase":"beginner","label":"Week 5","theme":"Data Structures","days":[{"day":29,"focus":"Lists — methods, slicing, mutability, and the classic copy-vs-reference pitfall.","kind":"learn"},{"day":30,"focus":"Tuples & sets — immutability, when to use each, and set operations.","kind":"learn"},{"day":31,"focus":"Dictionaries — keys/values, methods, and nested dicts (this is what JSON looks like).","kind":"learn"},{"day":32,"focus":"Comprehensions — list, dict, and set comprehensions, plus a first look at generator expressions.","kind":"learn"},{"day":33,"focus":"Combining structures — parse a hand-built nested dataset that mimics a real API response.","kind":"learn"},{"day":34,"focus":"Build & apply: a Contact Book or Inventory Manager CLI using dicts and lists.","kind":"build"},{"day":35,"focus":"Review & rest: Real Python's data structures quiz; journal.","kind":"review"}]},{"week":6,"phase":"beginner","label":"Week 6","theme":"Files, Errors, Modules & JSON","days":[{"day":36,"focus":"Reading/writing text files and context managers (the with statement).","kind":"learn"},{"day":37,"focus":"Exceptions — try/except/else/finally, and raising your own custom exceptions.","kind":"learn"},{"day":38,"focus":"A tour of the standard library — os, sys, datetime, pathlib, random.","kind":"learn"},{"day":39,"focus":"Working with JSON — the json module, and why this matters enormously for AI APIs.","kind":"learn"},{"day":40,"focus":"Installing packages with pip, virtual environments (venv), and requirements.txt.","kind":"learn"},{"day":41,"focus":"Build & apply: a Weather CLI using requests + a free weather API, with graceful error handling.","kind":"build"},{"day":42,"focus":"Review & rest: consolidate the week; journal on the error-handling patterns you used.","kind":"review"}]},{"week":7,"phase":"beginner","label":"Week 7","theme":"Intro OOP & Beginner Capstone","days":[{"day":43,"focus":"Classes & objects — attributes, methods, and __init__.","kind":"learn"},{"day":44,"focus":"Class vs. instance attributes, self, and a first look at dunder methods (__str__, __repr__).","kind":"learn"},{"day":45,"focus":"Inheritance basics and simple class hierarchies.","kind":"learn"},{"day":46,"focus":"Composition vs. inheritance (a light first pass), and organizing code into modules.","kind":"learn"},{"day":47,"focus":"Capstone build, day 1: design and start your AI-Era Capstone (a CLI journal app with mood tracking).","kind":"build"},{"day":48,"focus":"Capstone build, day 2: finish the capstone, write a real README, push it to GitHub.","kind":"build"},{"day":49,"focus":"Beginner Phase checkpoint: self-assess against the checkpoint criteria and rest.","kind":"review"}]},{"week":8,"phase":"intermediate","label":"Week 8","theme":"OOP Deep Dive","days":[{"day":50,"focus":"Inheritance deep dive — method resolution order (MRO) and super().","kind":"learn"},{"day":51,"focus":"Polymorphism & duck typing, plus abstract base classes (ABC).","kind":"learn"},{"day":52,"focus":"Dunder / magic methods — __eq__, __len__, __iter__ — and operator overloading.","kind":"learn"},{"day":53,"focus":"Properties (@property), class methods, and static methods.","kind":"learn"},{"day":54,"focus":"Composition patterns and dataclasses (@dataclass).","kind":"learn"},{"day":55,"focus":"Build & apply: model a small domain (a library system or RPG) with a clean class hierarchy.","kind":"build"},{"day":56,"focus":"Review & rest: refactor Day 55's project with properties/dataclasses; journal.","kind":"review"}]},{"week":9,"phase":"intermediate","label":"Week 9","theme":"Iterators, Generators & Decorators","days":[{"day":57,"focus":"Iterables & iterators — __iter__/__next__, and building your own custom iterator.","kind":"learn"},{"day":58,"focus":"Generators & yield, generator expressions, and why they save memory.","kind":"learn"},{"day":59,"focus":"Decorators — functions as first-class objects, and writing your first decorator.","kind":"learn"},{"day":60,"focus":"Decorators with arguments, functools.wraps, and real patterns — timing, caching, retry.","kind":"learn"},{"day":61,"focus":"Context managers — the with statement, __enter__/__exit__, and the contextlib module.","kind":"learn"},{"day":62,"focus":"Build & apply: a @retry and @timer decorator library, plus a lazy generator-based CSV reader.","kind":"build"},{"day":63,"focus":"Review & rest: Real Python's decorators quiz; journal.","kind":"review"}]},{"week":10,"phase":"intermediate","label":"Week 10","theme":"Testing & Debugging","days":[{"day":64,"focus":"Why testing matters — unittest vs. pytest, and writing your first test.","kind":"learn"},{"day":65,"focus":"pytest fixtures, parametrize, and assertion introspection.","kind":"learn"},{"day":66,"focus":"Mocking external calls (unittest.mock, pytest-mock) — essential for testing AI API code.","kind":"learn"},{"day":67,"focus":"Test coverage (coverage.py) and the basics of test-driven development (TDD).","kind":"learn"},{"day":68,"focus":"Debugging tools — pdb, VS Code breakpoints, and the logging module.","kind":"learn"},{"day":69,"focus":"Build & apply: write a full pytest suite (with mocks) for your Week 9 decorator library.","kind":"build"},{"day":70,"focus":"Review & rest: a self-check quiz on testing concepts; journal.","kind":"review"}]},{"week":11,"phase":"intermediate","label":"Week 11","theme":"APIs & Your First LLM Calls","days":[{"day":71,"focus":"HTTP fundamentals — methods, status codes, and core REST principles.","kind":"learn"},{"day":72,"focus":"The requests library, deep dive — params, headers, auth, timeouts, error handling.","kind":"learn"},{"day":73,"focus":"Environment variables & secrets (python-dotenv), then your first real LLM API call (Claude or OpenAI).","kind":"learn"},{"day":74,"focus":"Prompt templating in code, plus handling streaming responses.","kind":"learn"},{"day":75,"focus":"Rate limits, retries with exponential backoff, and production-grade error handling for API calls.","kind":"learn"},{"day":76,"focus":"Build & apply: Personal AI Assistant CLI v1 — build day.","kind":"build"},{"day":77,"focus":"Review & rest: stress-test your CLI with five different prompts; journal what broke.","kind":"review"}]},{"week":12,"phase":"intermediate","label":"Week 12","theme":"Databases & SQL","days":[{"day":78,"focus":"SQL fundamentals — SELECT, WHERE, JOIN, GROUP BY — practiced against SQLite.","kind":"learn"},{"day":79,"focus":"The sqlite3 module — connections, cursors, and parameterized queries (never string-format SQL).","kind":"learn"},{"day":80,"focus":"Schema design basics — tables, keys, relationships, and a light intro to normalization.","kind":"learn"},{"day":81,"focus":"Intro to the SQLAlchemy ORM — models, sessions, and queries.","kind":"learn"},{"day":82,"focus":"Migrations (Alembic, conceptually) and full CRUD operations end-to-end.","kind":"learn"},{"day":83,"focus":"Build & apply: persist your AI Assistant's conversation history to SQLite via SQLAlchemy.","kind":"build"},{"day":84,"focus":"Review & rest: five SQL practice queries; journal.","kind":"review"}]},{"week":13,"phase":"intermediate","label":"Week 13","theme":"NumPy & Pandas","days":[{"day":85,"focus":"NumPy fundamentals — arrays, vectorized operations, and broadcasting.","kind":"learn"},{"day":86,"focus":"NumPy indexing/slicing and basic linear algebra (dot products, matrices) — groundwork for ML math.","kind":"learn"},{"day":87,"focus":"Pandas fundamentals — Series, DataFrames, and reading CSV/JSON.","kind":"learn"},{"day":88,"focus":"Pandas data cleaning — missing values, filtering, groupby, merge.","kind":"learn"},{"day":89,"focus":"Data visualization basics with matplotlib/seaborn.","kind":"learn"},{"day":90,"focus":"Build & apply: GitHub Repo Analyzer — call the GitHub API, store in SQLite, analyze with pandas.","kind":"build"},{"day":91,"focus":"Review & rest: polish the Repo Analyzer and add tests for it; journal.","kind":"review"}]},{"week":14,"phase":"intermediate","label":"Week 14","theme":"Building APIs with FastAPI","days":[{"day":92,"focus":"FastAPI fundamentals — path/query params and the automatic interactive docs.","kind":"learn"},{"day":93,"focus":"Pydantic models — request/response validation and real type safety.","kind":"learn"},{"day":94,"focus":"Routers, basic dependency injection, and structuring a real API project.","kind":"learn"},{"day":95,"focus":"Connecting FastAPI to your SQLAlchemy layer — full CRUD endpoints.","kind":"learn"},{"day":96,"focus":"Error handling, status codes, and simple API-key auth in FastAPI.","kind":"learn"},{"day":97,"focus":"Build & apply: wrap your AI Assistant in a FastAPI backend — Intermediate Capstone, build day 1.","kind":"build"},{"day":98,"focus":"Build & apply: finish the capstone — tests with pytest + TestClient, README, local run.","kind":"build"}]},{"week":15,"phase":"intermediate","label":"Week 15","theme":"Intermediate Capstone & Consolidation","days":[{"day":99,"focus":"Capstone polish — refactor into clean architecture (routers / services / models).","kind":"learn"},{"day":100,"focus":"Write a full pytest suite for the capstone — mock the LLM calls, test the DB layer.","kind":"learn"},{"day":101,"focus":"Add structured logging and basic monitoring to the capstone.","kind":"learn"},{"day":102,"focus":"Document the API — README, docstrings, and clear OpenAPI descriptions.","kind":"learn"},{"day":103,"focus":"Optional stretch: a first Dockerfile for the capstone.","kind":"learn"},{"day":104,"focus":"Intermediate Phase checkpoint — self-assess against the checkpoint criteria.","kind":"review"},{"day":105,"focus":"Review & rest: reflect on 15 weeks of progress; plan your Advanced-phase focus areas.","kind":"review"}]},{"week":16,"phase":"advanced","label":"Week 16","theme":"Async Python","days":[{"day":106,"focus":"Sync vs. async — why asyncio exists, and the event-loop mental model.","kind":"learn"},{"day":107,"focus":"async/await syntax, coroutines, and asyncio.run.","kind":"learn"},{"day":108,"focus":"asyncio.gather and tasks — running work concurrently on purpose.","kind":"learn"},{"day":109,"focus":"Async HTTP with httpx/aiohttp — truly concurrent API calls.","kind":"learn"},{"day":110,"focus":"Async context managers/iterators, and the classic pitfall of blocking calls inside async code.","kind":"learn"},{"day":111,"focus":"Build & apply: Async Multi-API Aggregator — build day.","kind":"build"},{"day":112,"focus":"Review & rest: benchmark the sync vs. async versions; journal the speedup.","kind":"review"}]},{"week":17,"phase":"advanced","label":"Week 17","theme":"Concurrency & Performance","days":[{"day":113,"focus":"The GIL, explained — threading basics and when threads actually help (I/O-bound work).","kind":"learn"},{"day":114,"focus":"multiprocessing — process pools and real CPU-bound parallelism.","kind":"learn"},{"day":115,"focus":"Free-threaded Python (3.14, PEP 703/779) — what it changes and why it matters.","kind":"learn"},{"day":116,"focus":"Profiling — cProfile, timeit, and finding real bottlenecks.","kind":"learn"},{"day":117,"focus":"Optimization technique — complexity review, functools.lru_cache, and avoiding premature optimization.","kind":"learn"},{"day":118,"focus":"Build & apply: profile and optimize an earlier project; document before/after benchmarks.","kind":"build"},{"day":119,"focus":"Review & rest: write a short performance report; journal.","kind":"review"}]},{"week":18,"phase":"advanced","label":"Week 18","theme":"Python Internals & Advanced Language Features","days":[{"day":120,"focus":"The memory model — references, mutability, and garbage collection basics.","kind":"learn"},{"day":121,"focus":"Advanced typing — generics, Protocol, TypedDict, Literal, and static checking with mypy.","kind":"learn"},{"day":122,"focus":"Structural pattern matching (match/case), and dataclasses vs. attrs vs. Pydantic.","kind":"learn"},{"day":123,"focus":"Descriptors & properties, deep dive — how @property really works under the hood.","kind":"learn"},{"day":124,"focus":"Metaclasses & __init_subclass__ — a conceptual pass, and knowing when NOT to reach for them.","kind":"learn"},{"day":125,"focus":"Build & apply: add full type hints and mypy to two earlier projects; fix every type error.","kind":"build"},{"day":126,"focus":"Review & rest: read a Fluent Python chapter on metaprogramming; journal.","kind":"review"}]},{"week":19,"phase":"advanced","label":"Week 19","theme":"Packaging, Tooling & Professional Workflows","days":[{"day":127,"focus":"Real package structure — the src layout and pyproject.toml essentials.","kind":"learn"},{"day":128,"focus":"Dependency management — an overview of pip-tools / uv / poetry and lockfiles.","kind":"learn"},{"day":129,"focus":"Linting & formatting — ruff, black, and pre-commit hooks.","kind":"learn"},{"day":130,"focus":"Publishing to PyPI (via TestPyPI first) and semantic versioning.","kind":"learn"},{"day":131,"focus":"CI/CD basics — a GitHub Actions workflow that runs tests and lint on every push.","kind":"learn"},{"day":132,"focus":"Build & apply: package one of your CLI tools as an installable pip package with CI.","kind":"build"},{"day":133,"focus":"Review & rest: verify your CI is green; journal on your new workflow.","kind":"review"}]},{"week":20,"phase":"advanced","label":"Week 20","theme":"Machine Learning Foundations","days":[{"day":134,"focus":"What ML actually is — supervised vs. unsupervised, train/test splits, overfitting.","kind":"learn"},{"day":135,"focus":"scikit-learn basics — the fit/predict API and your first classifier.","kind":"learn"},{"day":136,"focus":"Feature engineering & evaluation metrics — accuracy, precision/recall, confusion matrix.","kind":"learn"},{"day":137,"focus":"Vectors & embeddings — what an embedding actually is, cosine similarity by hand in NumPy.","kind":"learn"},{"day":138,"focus":"From embeddings to semantic search — build a tiny semantic search over a small text set.","kind":"learn"},{"day":139,"focus":"Build & apply: train and evaluate a real scikit-learn model on a real dataset (e.g. Kaggle).","kind":"build"},{"day":140,"focus":"Review & rest: write a short explainer on how embeddings power modern AI; journal.","kind":"review"}]},{"week":21,"phase":"advanced","label":"Week 21","theme":"Deep Learning Foundations with PyTorch","days":[{"day":141,"focus":"PyTorch tensors & autograd — Karpathy's micrograd mental model.","kind":"learn"},{"day":142,"focus":"Build a tiny neural net from scratch, no framework — real backprop intuition.","kind":"learn"},{"day":143,"focus":"PyTorch nn.Module, training loops, loss functions, and optimizers.","kind":"learn"},{"day":144,"focus":"Karpathy's makemore — building a character-level language model.","kind":"learn"},{"day":145,"focus":"From n-grams to a tiny transformer — attention intuition, conceptually and in code.","kind":"learn"},{"day":146,"focus":"Build & apply: train a small character-level language model on a text corpus of your choice.","kind":"build"},{"day":147,"focus":"Review & rest: journal on how this connects to how ChatGPT/Claude actually work.","kind":"review"}]},{"week":22,"phase":"advanced","label":"Week 22","theme":"RAG & Vector Databases","days":[{"day":148,"focus":"RAG architecture — retriever + generator, and why grounding reduces hallucination.","kind":"learn"},{"day":149,"focus":"Chunking strategies — fixed-size, recursive, and semantic chunking.","kind":"learn"},{"day":150,"focus":"Embeddings in practice — generating them via an API and storing them properly.","kind":"learn"},{"day":151,"focus":"Vector databases — Chroma/Weaviate basics, similarity search, and hybrid search.","kind":"learn"},{"day":152,"focus":"Evaluating RAG quality — retrieval metrics and a first pass at LLM-as-judge.","kind":"learn"},{"day":153,"focus":"Build & apply: RAG-Powered Docs Assistant, day 1 — ingest, chunk, embed, store.","kind":"build"},{"day":154,"focus":"Build & apply: RAG-Powered Docs Assistant, day 2 — retrieval, generation, basic evaluation.","kind":"build"}]},{"week":23,"phase":"advanced","label":"Week 23","theme":"AI Agents & MCP","days":[{"day":155,"focus":"What actually makes something an “agent” — tool use, planning loops, memory.","kind":"learn"},{"day":156,"focus":"LangChain fundamentals — chains, prompts, output parsers.","kind":"learn"},{"day":157,"focus":"LangGraph basics — stateful graphs and branching agent logic.","kind":"learn"},{"day":158,"focus":"The Model Context Protocol (MCP) — architecture, and the tools/resources/prompts primitives.","kind":"learn"},{"day":159,"focus":"Build your first MCP server with the Python SDK — expose a real custom tool.","kind":"learn"},{"day":160,"focus":"Build & apply: Advanced Capstone — Tool-Using Agent with MCP, build day 1.","kind":"build"},{"day":161,"focus":"Advanced Phase checkpoint: finish the agent capstone and self-assess.","kind":"review"}]},{"week":24,"phase":"mastery","label":"Week 24","theme":"Multi-Agent Systems","days":[{"day":162,"focus":"Multi-agent patterns — supervisor/worker, debate, and pipeline architectures.","kind":"learn"},{"day":163,"focus":"CrewAI fundamentals — roles, tasks, and crews.","kind":"learn"},{"day":164,"focus":"LangGraph multi-agent graphs — shared state and routing between agents.","kind":"learn"},{"day":165,"focus":"Agent memory — short-term vs. long-term memory and summarization strategies.","kind":"learn"},{"day":166,"focus":"Evaluating agents — task success rate, trajectory evaluation, LLM-as-judge for agents.","kind":"learn"},{"day":167,"focus":"Build & apply: Multi-Agent Research Assistant, day 1 — design the roles.","kind":"build"},{"day":168,"focus":"Build & apply: Multi-Agent Research Assistant, day 2 — wire up coordination and basic eval.","kind":"build"}]},{"week":25,"phase":"mastery","label":"Week 25","theme":"LLMOps & Production Deployment","days":[{"day":169,"focus":"Serving LLM apps — sync vs. streaming endpoints, and containerizing with Docker.","kind":"learn"},{"day":170,"focus":"Observability — structured logging and tracing LLM calls (LangSmith/Phoenix-style concepts).","kind":"learn"},{"day":171,"focus":"Cost & latency management — token budgeting, caching, and routing between cheap/expensive models.","kind":"learn"},{"day":172,"focus":"A real deployment — push to a simple cloud target (Render/Fly.io/Railway or similar).","kind":"learn"},{"day":173,"focus":"Monitoring in production — alerts, error tracking, and a basic dashboard.","kind":"learn"},{"day":174,"focus":"Build & apply: deploy your Advanced-phase agent or RAG assistant to a live URL with monitoring.","kind":"build"},{"day":175,"focus":"Review & rest: write a “what I'd do differently” production post-mortem; journal.","kind":"review"}]},{"week":26,"phase":"mastery","label":"Week 26","theme":"Fine-Tuning & Customization","days":[{"day":176,"focus":"When to fine-tune vs. prompt-engineer vs. RAG — a real decision framework.","kind":"learn"},{"day":177,"focus":"Hugging Face transformers basics — loading and running open models locally.","kind":"learn"},{"day":178,"focus":"Fine-tuning fundamentals — full fine-tune vs. parameter-efficient (LoRA/PEFT) approaches.","kind":"learn"},{"day":179,"focus":"Dataset preparation for fine-tuning — formatting, and quality over quantity.","kind":"learn"},{"day":180,"focus":"Evaluating a fine-tuned/customized model against a solid baseline.","kind":"learn"},{"day":181,"focus":"Build & apply: fine-tune or PEFT-adapt a small open model on a toy dataset.","kind":"build"},{"day":182,"focus":"Review & rest: document your results; journal on the cost/benefit trade-offs you observed.","kind":"review"}]},{"week":27,"phase":"mastery","label":"Week 27","theme":"System Design for AI Applications","days":[{"day":183,"focus":"System design fundamentals — requirements, scale, and failure modes at the framework level.","kind":"learn"},{"day":184,"focus":"Designing an AI system end-to-end — from a vague product idea to an architecture diagram.","kind":"learn"},{"day":185,"focus":"Data pipelines for AI apps — ingestion, preprocessing, embedding pipelines at scale.","kind":"learn"},{"day":186,"focus":"Caching & idempotency patterns for LLM-backed systems.","kind":"learn"},{"day":187,"focus":"Designing for failure — fallbacks, circuit breakers, and graceful degradation.","kind":"learn"},{"day":188,"focus":"Build & apply: write a full system design doc for your Mastery Capstone idea.","kind":"build"},{"day":189,"focus":"Review & rest: get feedback on your design doc from a peer/community; revise.","kind":"review"}]},{"week":28,"phase":"mastery","label":"Week 28","theme":"Security, Evaluation & Responsible AI Engineering","days":[{"day":190,"focus":"Prompt injection & jailbreaks — how they work, and practical baseline mitigations.","kind":"learn"},{"day":191,"focus":"Guardrails — input/output validation and content-filtering patterns.","kind":"learn"},{"day":192,"focus":"Building evaluation pipelines — golden datasets and regression testing for prompts/models.","kind":"learn"},{"day":193,"focus":"Bias, fairness & responsible AI — practical considerations for a shipped product.","kind":"learn"},{"day":194,"focus":"Secrets, PII handling & data-privacy basics in AI pipelines.","kind":"learn"},{"day":195,"focus":"Build & apply: add an evaluation and guardrail layer to one of your existing AI projects.","kind":"build"},{"day":196,"focus":"Review & rest: write up your evaluation results; journal.","kind":"review"}]},{"week":29,"phase":"mastery","label":"Week 29","theme":"Open Source Contribution","days":[{"day":197,"focus":"How open source actually works — CONTRIBUTING.md, issue trackers, PR etiquette.","kind":"learn"},{"day":198,"focus":"Finding a project — a real “good first issue” search across the Python/AI ecosystem.","kind":"learn"},{"day":199,"focus":"Reading a large unfamiliar codebase efficiently — tracing entry points, using your debugger.","kind":"learn"},{"day":200,"focus":"Writing your first real PR — tests, docs, and style conformance.","kind":"learn"},{"day":201,"focus":"Responding to code review feedback like a professional.","kind":"learn"},{"day":202,"focus":"Build & apply: submit a real pull request to an open-source Python or AI-ecosystem project.","kind":"build"},{"day":203,"focus":"Review & rest: reflect on the PR process; journal on what a “real” codebase taught you.","kind":"review"}]},{"week":30,"phase":"mastery","label":"Week 30","theme":"Building Your Own Tool / Library","days":[{"day":204,"focus":"Identify a real problem worth solving with a small library.","kind":"learn"},{"day":205,"focus":"API design — designing an interface people will actually enjoy using.","kind":"learn"},{"day":206,"focus":"Implementation sprint, day 1.","kind":"build"},{"day":207,"focus":"Implementation sprint, day 2 — tests and docs.","kind":"build"},{"day":208,"focus":"Packaging & publishing to PyPI properly — metadata, README, license, versioning.","kind":"learn"},{"day":209,"focus":"Build & apply: polish, write launch notes, and share it with a relevant community.","kind":"build"},{"day":210,"focus":"Review & rest: collect feedback and sketch a v2 roadmap; journal.","kind":"review"}]},{"week":31,"phase":"mastery","label":"Week 31","theme":"Specialization Sprint","days":[{"day":211,"focus":"Choose your track — Backend/AI-Product, Data/ML Engineering, or Applied AI Research.","kind":"learn"},{"day":212,"focus":"Track-specific deep dive, day 1.","kind":"learn"},{"day":213,"focus":"Track-specific deep dive, day 2.","kind":"learn"},{"day":214,"focus":"Track-specific deep dive, day 3.","kind":"learn"},{"day":215,"focus":"Track-specific deep dive, day 4.","kind":"learn"},{"day":216,"focus":"Build & apply: a focused mini-project in your chosen track.","kind":"build"},{"day":217,"focus":"Review & rest: journal on why this track fits you, and how it shapes your capstone.","kind":"review"}]},{"week":32,"phase":"mastery","label":"Week 32","theme":"Mastery Capstone — Planning & Building I","days":[{"day":218,"focus":"Finalize your capstone's scope and architecture from your Week 27 design doc.","kind":"learn"},{"day":219,"focus":"Set up the repo, CI, and project scaffolding for the capstone.","kind":"learn"},{"day":220,"focus":"Build core functionality, day 1.","kind":"build"},{"day":221,"focus":"Build core functionality, day 2.","kind":"build"},{"day":222,"focus":"Build core functionality, day 3.","kind":"build"},{"day":223,"focus":"Build & apply: integrate testing as you go — don't leave it to the end.","kind":"build"},{"day":224,"focus":"Review & rest: checkpoint progress against your plan and adjust scope if needed.","kind":"review"}]},{"week":33,"phase":"mastery","label":"Week 33","theme":"Mastery Capstone — Building & Polishing II","days":[{"day":225,"focus":"Build remaining functionality, day 1.","kind":"build"},{"day":226,"focus":"Build remaining functionality, day 2.","kind":"build"},{"day":227,"focus":"Deployment & monitoring for the capstone.","kind":"learn"},{"day":228,"focus":"A full test pass — bug fixing and edge cases.","kind":"learn"},{"day":229,"focus":"Documentation — README, architecture diagram, usage examples.","kind":"learn"},{"day":230,"focus":"Build & apply: final polish pass — have someone else try it and give feedback.","kind":"build"},{"day":231,"focus":"Review & rest: incorporate feedback; journal.","kind":"review"}]},{"week":34,"phase":"mastery","label":"Week 34","theme":"Thought Leadership, Portfolio & What's Next","days":[{"day":232,"focus":"Write a public case study / blog post about your capstone — architecture and lessons learned.","kind":"learn"},{"day":233,"focus":"Polish your GitHub profile — pinned repos, profile README, consistent history.","kind":"learn"},{"day":234,"focus":"Build a simple portfolio index of your best five projects.","kind":"learn"},{"day":235,"focus":"Interview prep — a DSA refresher plan, system-design talking points, stories from your projects.","kind":"learn"},{"day":236,"focus":"Mock interview: explain your capstone out loud to someone, or record yourself.","kind":"build"},{"day":237,"focus":"Plan your continuous-learning loop — how you'll keep pace as the AI-era stack keeps changing.","kind":"learn"},{"day":238,"focus":"Mastery checkpoint & graduation: full self-assessment against every phase checkpoint. Set your next 90-day goal.","kind":"review"}]}],"quick_refs":[{"title":"Python Docs","url":"https://docs.python.org/3/"},{"title":"PyPI","url":"https://pypi.org/"},{"title":"FastAPI","url":"https://fastapi.tiangolo.com/"},{"title":"PyTorch Tutorials","url":"https://pytorch.org/tutorials/"},{"title":"NumPy Basics","url":"https://numpy.org/doc/stable/user/absolute_beginners.html"},{"title":"Pandas Docs","url":"https://pandas.pydata.org/docs/getting_started/index.html"},{"title":"scikit-learn Tutorials","url":"https://scikit-learn.org/stable/tutorial/index.html"},{"title":"LangChain (Python)","url":"https://python.langchain.com/"},{"title":"LangGraph","url":"https://langchain-ai.github.io/langgraph/"},{"title":"Model Context Protocol","url":"https://modelcontextprotocol.io/"},{"title":"Claude API Docs","url":"https://docs.claude.com"},{"title":"OpenAI API Docs","url":"https://platform.openai.com/docs"},{"title":"Hugging Face Learn","url":"https://huggingface.co/learn"},{"title":"Ruff (linter)","url":"https://docs.astral.sh/ruff/"},{"title":"Python Packaging Guide","url":"https://packaging.python.org/"}]}</script>
+<script>
+(function(){
+"use strict";
+
+const DATA = JSON.parse(document.getElementById('roadmap-data').textContent);
+const PHASES = DATA.phases;
+const WEEKS = DATA.weeks;
+const STATS = DATA.stats;
+const QUICK_REFS = DATA.quick_refs;
+const KIND_LABEL = { learn:'Learn', build:'Build', review:'Review' };
+const PROGRESS_KEY = 'python-ai-roadmap-progress-v1';
+
+let progress = { days:{}, theme:'dark' };
+const memoryFallback = {};
+
+function escapeHtml(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ---------------- storage ----------------
+   Tries, in order: (1) Claude.ai artifact key-value storage, if this page happens
+   to be previewed there, (2) localStorage, which is what actually persists progress
+   once this is deployed as a real site (e.g. GitHub Pages), (3) an in-memory object
+   as a last-resort fallback so the page never breaks even in locked-down contexts. */
+async function storageGet(key){
+  try{
+    if (window.storage && typeof window.storage.get === 'function'){
+      const r = await window.storage.get(key, false);
+      return r ? r.value : null;
+    }
+  }catch(e){ /* not available in this context — fall through */ }
+  try{
+    const v = window.localStorage.getItem(key);
+    if (v !== null) return v;
+  }catch(e){ /* localStorage blocked (private mode, sandboxed iframe, etc.) */ }
+  return Object.prototype.hasOwnProperty.call(memoryFallback,key) ? memoryFallback[key] : null;
+}
+async function storageSet(key, value){
+  memoryFallback[key] = value;
+  try{
+    if (window.storage && typeof window.storage.set === 'function'){
+      await window.storage.set(key, value, false);
+      return;
+    }
+  }catch(e){ /* fall through */ }
+  try{
+    window.localStorage.setItem(key, value);
+  }catch(e){ /* at least it's saved in memory for this session */ }
+}
+let saveTimer = null;
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=> storageSet(PROGRESS_KEY, JSON.stringify(progress)), 250);
+}
+async function loadProgress(){
+  const raw = await storageGet(PROGRESS_KEY);
+  if (raw){ try{ const p = JSON.parse(raw); if(p && typeof p==='object'){ progress = p; } }catch(e){} }
+  if (!progress.days) progress.days = {};
+  if (!progress.theme) progress.theme = 'dark';
+}
+
+/* ---------------- progress math ---------------- */
+function phaseDays(phaseId){ return WEEKS.filter(w=>w.phase===phaseId).flatMap(w=>w.days); }
+function phasePct(phaseId){
+  const days = phaseDays(phaseId);
+  const done = days.filter(d=>progress.days[d.day]).length;
+  return days.length ? Math.round((done/days.length)*100) : 0;
+}
+function overallPct(){
+  const total = STATS.total_days;
+  const done = Object.values(progress.days).filter(Boolean).length;
+  return total ? Math.round((done/total)*100) : 0;
+}
+function currentPhaseId(){
+  for (const p of PHASES){ if (phasePct(p.id) < 100) return p.id; }
+  return PHASES[PHASES.length-1].id;
+}
+
+/* ---------------- render: stat row ---------------- */
+function renderStats(){
+  const items = [
+    [STATS.total_days, 'Days'],
+    [STATS.total_weeks, 'Weeks'],
+    [STATS.total_phases, 'Phases'],
+    [STATS.total_projects, 'Portfolio Projects'],
+  ];
+  document.getElementById('statRow').innerHTML = items.map(([n,l])=>
+    `<div class="stat"><div class="num mono">${n}</div><div class="lbl">${l}</div></div>`).join('');
+  document.getElementById('heroSub').textContent =
+    `A complete, research-grounded curriculum — prerequisites through dangerous-level mastery — covering core Python, professional software engineering, and the modern AI stack: LLM APIs, RAG, agents, and MCP.`;
+  document.getElementById('heroPace').textContent = STATS.pace_note;
+}
+
+/* ---------------- render: quick refs ---------------- */
+function renderQuickRefs(){
+  const el = document.getElementById('quickrefs');
+  el.innerHTML = `<div class="quickref-label">Bookmark these — official docs & tools you'll use constantly</div>` +
+    QUICK_REFS.map(r=>`<a class="qr-pill" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>`).join('');
+}
+
+/* ---------------- render: header nav ---------------- */
+function renderHeaderNav(){
+  const el = document.getElementById('headerNav');
+  el.innerHTML = PHASES.map(p=>`<button class="nav-pill" data-nav="${p.id}">${p.num}. ${escapeHtml(p.name)}</button>`).join('');
+  el.querySelectorAll('.nav-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.getElementById('phase-'+btn.dataset.nav).scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+function updateHeaderNavCurrent(){
+  const cur = currentPhaseId();
+  document.querySelectorAll('.nav-pill').forEach(btn=>{
+    btn.classList.toggle('is-current', btn.dataset.nav===cur);
+  });
+}
+
+/* ---------------- render: trail map ---------------- */
+const CAMP_POINTS = [
+  {x:70,  y:318},
+  {x:335, y:214},
+  {x:600, y:262},
+  {x:865, y:126},
+  {x:1128, y:56},
+];
+const TRAIL_D = `M${CAMP_POINTS[0].x},${CAMP_POINTS[0].y} ` +
+  `C 175,270 240,180 ${CAMP_POINTS[1].x},${CAMP_POINTS[1].y} ` +
+  `C 430,250 500,300 ${CAMP_POINTS[2].x},${CAMP_POINTS[2].y} ` +
+  `C 700,222 760,150 ${CAMP_POINTS[3].x},${CAMP_POINTS[3].y} ` +
+  `C 960,100 1030,80 ${CAMP_POINTS[4].x},${CAMP_POINTS[4].y}`;
+
+function renderContourBg(){
+  const rows = [80,160,240,320,400];
+  const paths = rows.map((y,i)=>{
+    const amp = 14 + i*3;
+    return `<path d="M0,${y} C 200,${y-amp} 350,${y+amp} 550,${y} S 900,${y-amp} 1200,${y}" fill="none" stroke="var(--contour)" stroke-width="1.5"/>`;
+  }).join('');
+  document.getElementById('contourBg').innerHTML = paths;
+}
+
+function trailNodeClass(p){
+  const pct = phasePct(p.id);
+  if (pct>=100) return 'is-complete';
+  if (p.id===currentPhaseId()) return 'is-current';
+  return 'is-upcoming';
+}
+
+function renderTrailMap(){
+  const svg = document.getElementById('trailmap');
+  const nodes = PHASES.map((p,i)=>{
+    const pt = CAMP_POINTS[i];
+    const labelAbove = i%2===0;
+    const ty1 = labelAbove ? pt.y-30 : pt.y+38;
+    const ty2 = labelAbove ? pt.y-16 : pt.y+52;
+    const ty3 = labelAbove ? pt.y-44 : pt.y+66;
+    const anchor = i===0 ? 'start' : (i===4 ? 'end' : 'middle');
+    return `
+    <g class="trail-node ${trailNodeClass(p)}" data-node="${p.id}" tabindex="0" role="button" aria-label="${escapeHtml(p.name)} phase">
+      <circle class="pulse" cx="${pt.x}" cy="${pt.y}" r="15" fill="none" stroke="var(--gold)" stroke-width="2"></circle>
+      <circle class="ring" cx="${pt.x}" cy="${pt.y}" r="13" stroke-width="2.5"></circle>
+      <text class="camp-pct" x="${pt.x}" y="${pt.y+4}" text-anchor="middle">${phasePct(p.id)}%</text>
+      <text class="camp-name" x="${pt.x}" y="${ty1}" text-anchor="${anchor}">${escapeHtml(p.camp)}</text>
+      <text class="camp-days mono" x="${pt.x}" y="${ty2}" text-anchor="${anchor}">Day ${p.day_start}–${p.day_end}</text>
+    </g>`;
+  }).join('');
+
+  svg.innerHTML = `
+    <path class="trail-path-bg" d="${TRAIL_D}"></path>
+    <path class="trail-path-fg" id="trailFg" d="${TRAIL_D}"></path>
+    ${nodes}
+    <g class="trail-marker" id="trailMarker">
+      <circle r="6.5"></circle>
+    </g>
+  `;
+
+  svg.querySelectorAll('.trail-node').forEach(g=>{
+    const go = ()=> document.getElementById('phase-'+g.dataset.node).scrollIntoView({behavior:'smooth', block:'start'});
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } });
+  });
+
+  updateTrailProgress();
+}
+
+function updateTrailProgress(){
+  const fg = document.getElementById('trailFg');
+  const marker = document.getElementById('trailMarker');
+  const frac = Math.min(1, overallPct()/100);
+  // SVG path geometry APIs (getTotalLength/getPointAtLength) aren't implemented
+  // in every sandboxed renderer — degrade gracefully rather than break the page.
+  try{
+    if (fg){
+      const len = fg.getTotalLength();
+      fg.style.strokeDasharray = String(len);
+      fg.style.strokeDashoffset = String(len * (1-frac));
+      if (marker && typeof fg.getPointAtLength === 'function'){
+        const pt = fg.getPointAtLength(len*frac);
+        marker.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+      }
+    }
+  }catch(e){
+    if (fg) fg.style.opacity = frac > 0 ? '1' : '0';
+    if (marker) marker.style.display = 'none';
+  }
+  PHASES.forEach(p=>{
+    const g = document.querySelector(`.trail-node[data-node="${p.id}"]`);
+    if (!g) return;
+    g.classList.remove('is-complete','is-current','is-upcoming');
+    g.classList.add(trailNodeClass(p));
+    const pctText = g.querySelector('.camp-pct');
+    if (pctText) pctText.textContent = phasePct(p.id) + '%';
+  });
+}
+
+/* ---------------- render: phases ---------------- */
+function renderResourceCard(r){
+  return `<a class="res-card" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
+    <span class="res-title">${escapeHtml(r.title)}</span>
+    <span class="res-creator">${escapeHtml(r.creator)}</span>
+  </a>`;
+}
+function renderProjectCard(pr, i){
+  return `<div class="proj-card">
+    <span class="proj-tag">Project ${i+1}</span>
+    <h4>${escapeHtml(pr.title)}</h4>
+    <p>${escapeHtml(pr.desc)}</p>
+  </div>`;
+}
+function renderDay(d){
+  const checked = !!progress.days[d.day];
+  return `<label class="day-row ${checked?'is-done':''}" data-day="${d.day}">
+    <input type="checkbox" class="day-check" data-day="${d.day}" ${checked?'checked':''} aria-label="Mark day ${d.day} complete">
+    <span class="day-num mono">Day ${d.day}</span>
+    <span class="day-focus">${escapeHtml(d.focus)}</span>
+    <span class="day-kind kind-${d.kind}">${KIND_LABEL[d.kind]}</span>
+  </label>`;
+}
+function renderWeek(w, openFirst){
+  const days = w.days;
+  const dayRange = `Day ${days[0].day}\u2013${days[days.length-1].day}`;
+  return `<div class="week ${openFirst?'is-open':''}" data-week="${w.week}">
+    <button class="week-header" data-week-toggle="${w.week}" aria-expanded="${openFirst?'true':'false'}">
+      <span class="week-num mono">${escapeHtml(w.label)}</span>
+      <span class="week-theme">${escapeHtml(w.theme)}</span>
+      <span class="week-range mono">${dayRange}</span>
+      <span class="week-pct mono" data-week-pct="${w.week}">0%</span>
+      <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="week-body" data-week-body="${w.week}">
+      ${days.map(renderDay).join('')}
+    </div>
+  </div>`;
+}
+function renderPhase(p, idx){
+  const weeks = WEEKS.filter(w=>w.phase===p.id);
+  return `
+  <section class="phase" id="phase-${p.id}" data-phase="${p.id}">
+    <div class="phase-head">
+      <div class="phase-badge mono">0${p.num}</div>
+      <div class="phase-titles">
+        <div class="phase-camp">Camp — ${escapeHtml(p.camp)}</div>
+        <h2>${escapeHtml(p.name)}</h2>
+        <p class="phase-tagline">${escapeHtml(p.tagline)}</p>
+      </div>
+      <div class="phase-meta">
+        <span class="range">Day ${p.day_start}\u2013${p.day_end} \u00b7 ${escapeHtml(p.time_commitment)}</span>
+        <span class="phase-progress-pill"><span class="bar"><span data-phase-bar="${p.id}"></span></span><span data-phase-pct="${p.id}">0%</span></span>
+      </div>
+    </div>
+
+    <div class="phase-overview">
+      <div class="panel">
+        <h3>Key Concepts</h3>
+        <ul class="concept-list">${p.concepts.map(c=>`<li>${escapeHtml(c)}</li>`).join('')}</ul>
+      </div>
+      <div class="panel">
+        <h3>Top 5 Resources</h3>
+        <div class="res-grid">${p.resources.map(renderResourceCard).join('')}</div>
+      </div>
+    </div>
+
+    <div class="proj-grid">${p.projects.map(renderProjectCard).join('')}</div>
+
+    <div class="checkpoint">
+      <span class="cp-label">Checkpoint — are you ready to move on?</span>
+      <p>${escapeHtml(p.checkpoint)}</p>
+    </div>
+
+    <div class="weeks">${weeks.map((w,i)=>renderWeek(w, idx===0 && i===0)).join('')}</div>
+  </section>`;
+}
+function renderPhases(){
+  document.getElementById('phasesRoot').innerHTML = PHASES.map(renderPhase).join('');
+}
+
+/* ---------------- update progress UI everywhere ---------------- */
+function updateAllProgressUI(){
+  const op = overallPct();
+  document.getElementById('overallPct').textContent = op;
+  document.getElementById('overallBar').style.width = op + '%';
+
+  PHASES.forEach(p=>{
+    const pct = phasePct(p.id);
+    const bar = document.querySelector(`[data-phase-bar="${p.id}"]`);
+    const pctEl = document.querySelector(`[data-phase-pct="${p.id}"]`);
+    if (bar) bar.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+  });
+
+  WEEKS.forEach(w=>{
+    const done = w.days.filter(d=>progress.days[d.day]).length;
+    const pct = Math.round((done/w.days.length)*100);
+    const el = document.querySelector(`[data-week-pct="${w.week}"]`);
+    if (el) el.textContent = pct + '%';
+  });
+
+  updateTrailProgress();
+  updateHeaderNavCurrent();
+}
+
+/* ---------------- event wiring ---------------- */
+function wireEvents(){
+  document.getElementById('phasesRoot').addEventListener('change', (e)=>{
+    if (!e.target.classList.contains('day-check')) return;
+    const day = e.target.dataset.day;
+    progress.days[day] = e.target.checked;
+    e.target.closest('.day-row').classList.toggle('is-done', e.target.checked);
+    persist();
+    updateAllProgressUI();
+  });
+
+  document.getElementById('phasesRoot').addEventListener('click', (e)=>{
+    const btn = e.target.closest('[data-week-toggle]');
+    if (!btn) return;
+    const week = btn.closest('.week');
+    const open = week.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    if (!confirm('Reset all checked-off days? This cannot be undone.')) return;
+    progress.days = {};
+    persist();
+    document.querySelectorAll('.day-check').forEach(cb=>{ cb.checked=false; cb.closest('.day-row').classList.remove('is-done'); });
+    updateAllProgressUI();
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    progress.theme = next;
+    persist();
+    setThemeIcon(next);
+    renderContourBg();
+  });
+}
+
+function setThemeIcon(theme){
+  const icon = document.getElementById('themeIcon');
+  if (theme==='dark'){
+    icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  } else {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+}
+
+/* ---------------- init ---------------- */
+async function init(){
+  try{
+    await loadProgress();
+    document.documentElement.setAttribute('data-theme', progress.theme);
+    setThemeIcon(progress.theme);
+
+    renderStats();
+    renderContourBg();
+    renderHeaderNav();
+    renderTrailMap();
+    renderQuickRefs();
+    renderPhases();
+    wireEvents();
+    updateAllProgressUI();
+
+    if (typeof requestAnimationFrame === 'function'){
+      requestAnimationFrame(()=> updateTrailProgress());
+    } else {
+      updateTrailProgress();
+    }
+  }catch(err){
+    console.error('Roadmap init error:', err);
+  }finally{
+    const ls = document.getElementById('loadingScreen');
+    if (ls){
+      ls.classList.add('hide');
+      setTimeout(()=> ls.remove(), 350);
+    }
+  }
+}
+init();
+
+})();
+</script>
+</body>
+</html>
